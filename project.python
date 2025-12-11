@@ -1,0 +1,29 @@
+from numpy import*
+from random import *
+def remplir(M,l,c):
+    for i in range(l):
+        for j in range(c):
+            M[i,j]=randint(0,100)
+def min_mat(M,lig,d,f):
+    idmin=d
+    mm=M[lig,d]
+    for k in range(d,f):
+        if(M[lig,k]<mm):
+            idmin=k  
+            mm=M[lig,k]
+    
+    return idmin
+def tri(M,l,c):
+    for i in range(l):
+        for j in range(c):
+            indicmin=min_mat(M,i,j,c)
+            aux=M[i,j]
+            M[i,j]=M[i,indicmin]
+            M[i,indicmin]=aux
+#****** PP **********************
+M=array([[0]*7]*6)
+remplir(M,6,7)
+print(M)
+print(" ******************************** ")
+tri(M,6,7)
+print(M)
